@@ -1,0 +1,97 @@
+<robot name="omoda">
+
+    <link name="base_link">
+
+    </link>
+
+    <link name="base_lidar">
+
+    </link>
+
+    <link name="velodynekanan">
+
+    </link>
+
+    <link name="velodynekiri">
+
+    </link>
+
+    <link name="velodynetengah">
+    </link>
+
+    <link name="lidartengah">
+    </link>
+
+    <link name="radar">
+    </link>
+
+    <link name="camera_link">
+    </link>
+
+    <link name="shadow_base_link">
+    </link>
+
+    <link name="gps">
+    </link>
+
+    <joint name="shadow_base_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="shadow_base_link" />
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+    </joint>
+
+    <joint name="camera_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="camera_link" />
+        <origin xyz="0.8 0.0 1.0" rpy="0.0 0.0 0.0" />
+    </joint>
+
+    <joint name="base_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="base_lidar" />
+        <origin xyz="0.0 0.0 1.60" rpy="0.0 0.0 0.0" />
+    </joint>
+
+    <joint name="radar_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="radar" />
+        <origin xyz="2.2 0.0 0.0" rpy="0.0 0.0 0.0" />
+    </joint>
+
+    <!-- <joint name="velodyne1_joint" type="fixed">
+        <parent link="base_lidar" />
+        <child link="velodynekanan" />
+        <origin xyz="0.0 -0.45 0.231" rpy="0.78 0.0 0.0" />
+    </joint> -->
+
+    <joint name="velodyne1_joint" type="fixed">
+        <parent link="base_lidar" />
+        <child link="velodynekanan" />
+        <origin xyz="0.0 -0.45 0.231" rpy="0.78 0.008 0.0" />
+    </joint>
+
+    <joint name="velodyne2_joint" type="fixed">
+        <parent link="base_lidar" />
+        <child link="velodynekiri" />
+        <origin xyz="0.0 0.45 0.231" rpy="-0.78 0.006 0.0" />
+    </joint>
+
+    <joint name="velodyne3_joint" type="fixed">
+        <parent link="base_lidar" />
+        <child link="velodynetengah" />
+        <origin xyz="0.0 0.0 0.43" rpy="0.0 0.0 0.0" />
+    </joint>
+
+    <joint name="lidartengah_joint" type="fixed">
+        <parent link="base_lidar" />
+        <child link="lidartengah" />
+        <origin xyz="0.0 0.0 0.43" rpy="0.0 0.020 0.0" />
+    </joint>
+
+    <joint name="gps_joint" type="fixed">
+        <parent link="base_lidar" />
+        <child link="gps" />
+        <origin xyz="0.0 0.0 0.43" rpy="0.0 0.0 0.0" />
+    </joint>
+
+</robot>
